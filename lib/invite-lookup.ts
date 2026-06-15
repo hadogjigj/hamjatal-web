@@ -48,7 +48,9 @@ export const googlePlayUrl =
   process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL ??
   "https://play.google.com/store/search?q=%EB%9D%BC%EC%9D%B4%EB%94%A9%ED%81%B4%EB%9F%BD%20%EB%A7%A4%EB%8B%88%EC%A0%80&c=apps";
 
-export const kakaoJavascriptKey = process.env.NEXT_PUBLIC_KAKAO_JAVASCRIPT_KEY ?? "";
+const defaultKakaoJavascriptKey = "4955c1fd31f61d8f75f91292a3c4f3e5";
+export const kakaoJavascriptKey =
+  process.env.NEXT_PUBLIC_KAKAO_JAVASCRIPT_KEY?.trim() || defaultKakaoJavascriptKey;
 export const kakaoShareTemplateId = Number.parseInt(
   process.env.NEXT_PUBLIC_KAKAO_SHARE_TEMPLATE_ID ?? "134340",
   10,
