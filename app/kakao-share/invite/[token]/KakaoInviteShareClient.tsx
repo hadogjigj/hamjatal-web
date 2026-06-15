@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 type KakaoShareTemplateArgs = Record<string, string>;
 
@@ -94,14 +94,6 @@ export default function KakaoInviteShareClient({
     }
   }, [args, javascriptKey, templateId]);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void sendShare();
-    }, 0);
-
-    return () => window.clearTimeout(timer);
-  }, [sendShare]);
-
   return (
     <main className="min-h-screen bg-[#f5f8f6] px-4 py-5 text-[#101828] sm:px-6">
       <section className="mx-auto flex min-h-[86vh] max-w-xl flex-col justify-center">
@@ -120,7 +112,7 @@ export default function KakaoInviteShareClient({
               {clubName} 초대장을 공유합니다
             </h1>
             <p className="mt-4 text-base leading-7 text-[#566070]">
-              카카오톡 공유창이 열리지 않으면 아래 버튼을 다시 눌러주세요.
+              아래 버튼을 누르면 카카오톡 공유창이 열립니다.
             </p>
 
             <button
